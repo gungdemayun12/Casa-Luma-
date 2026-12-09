@@ -1,0 +1,428 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-success-soft: var(--success-soft);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-warning-soft: var(--warning-soft);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-info-soft: var(--info-soft);
+    --color-danger: var(--danger);
+    --color-danger-foreground: var(--danger-foreground);
+    --color-danger-soft: var(--danger-soft);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: hsl(42 34% 97%);
+    --foreground: hsl(162 18% 11%);
+    --card: hsl(42 42% 99%);
+    --card-foreground: hsl(162 18% 11%);
+    --popover: hsl(42 45% 99%);
+    --popover-foreground: hsl(162 18% 11%);
+    --primary: hsl(161 42% 23%);
+    --primary-foreground: hsl(45 45% 98%);
+    --secondary: hsl(44 26% 92%);
+    --secondary-foreground: hsl(162 22% 18%);
+    --muted: hsl(43 24% 94%);
+    --muted-foreground: hsl(160 7% 43%);
+    --accent: hsl(151 24% 90%);
+    --accent-foreground: hsl(161 38% 18%);
+    --destructive: hsl(3 64% 47%);
+    --destructive-foreground: hsl(45 45% 98%);
+    --success: hsl(154 44% 31%);
+    --success-foreground: hsl(150 45% 97%);
+    --success-soft: hsl(152 38% 91%);
+    --warning: hsl(34 84% 40%);
+    --warning-foreground: hsl(40 60% 98%);
+    --warning-soft: hsl(38 84% 91%);
+    --info: hsl(198 53% 35%);
+    --info-foreground: hsl(200 60% 98%);
+    --info-soft: hsl(198 46% 91%);
+    --danger: hsl(3 60% 45%);
+    --danger-foreground: hsl(0 0% 100%);
+    --danger-soft: hsl(4 62% 93%);
+    --border: hsl(42 19% 86%);
+    --input: hsl(42 17% 80%);
+    --ring: hsl(161 36% 32%);
+    --chart-1: hsl(161 40% 32%);
+    --chart-2: hsl(34 82% 48%);
+    --chart-3: hsl(198 48% 42%);
+    --chart-4: hsl(3 60% 50%);
+    --chart-5: hsl(48 55% 52%);
+    --radius: 0.75rem;
+    --sidebar-background: hsl(44 38% 98%);
+    --sidebar-foreground: hsl(162 16% 26%);
+    --sidebar-primary: hsl(161 42% 23%);
+    --sidebar-primary-foreground: hsl(45 45% 98%);
+    --sidebar-accent: hsl(44 30% 93%);
+    --sidebar-accent-foreground: hsl(161 32% 18%);
+    --sidebar-border: hsl(42 20% 88%);
+    --sidebar-ring: hsl(161 36% 32%);
+}
+
+.dark {
+    --background: hsl(166 14% 7%);
+    --foreground: hsl(44 28% 92%);
+    --card: hsl(166 12% 10%);
+    --card-foreground: hsl(44 28% 92%);
+    --popover: hsl(166 13% 9%);
+    --popover-foreground: hsl(44 28% 92%);
+    --primary: hsl(151 42% 52%);
+    --primary-foreground: hsl(165 30% 9%);
+    --secondary: hsl(166 10% 15%);
+    --secondary-foreground: hsl(44 24% 90%);
+    --muted: hsl(166 9% 14%);
+    --muted-foreground: hsl(160 8% 63%);
+    --accent: hsl(164 16% 17%);
+    --accent-foreground: hsl(44 28% 92%);
+    --destructive: hsl(3 64% 53%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --success: hsl(151 44% 54%);
+    --success-foreground: hsl(165 30% 8%);
+    --success-soft: hsl(158 26% 16%);
+    --warning: hsl(38 88% 58%);
+    --warning-foreground: hsl(35 40% 9%);
+    --warning-soft: hsl(36 30% 17%);
+    --info: hsl(199 64% 62%);
+    --info-foreground: hsl(200 40% 8%);
+    --info-soft: hsl(199 30% 16%);
+    --danger: hsl(3 68% 58%);
+    --danger-foreground: hsl(0 0% 100%);
+    --danger-soft: hsl(3 28% 17%);
+    --border: hsl(166 9% 19%);
+    --input: hsl(166 9% 23%);
+    --ring: hsl(151 38% 45%);
+    --chart-1: hsl(151 42% 52%);
+    --chart-2: hsl(38 86% 58%);
+    --chart-3: hsl(199 58% 58%);
+    --chart-4: hsl(3 66% 60%);
+    --chart-5: hsl(48 66% 60%);
+    --sidebar-background: hsl(166 14% 8%);
+    --sidebar-foreground: hsl(44 22% 82%);
+    --sidebar-primary: hsl(151 42% 52%);
+    --sidebar-primary-foreground: hsl(165 30% 9%);
+    --sidebar-accent: hsl(166 11% 14%);
+    --sidebar-accent-foreground: hsl(44 26% 92%);
+    --sidebar-border: hsl(166 9% 17%);
+    --sidebar-ring: hsl(151 38% 45%);
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings:
+            'ss01' 1,
+            'cv11' 1;
+        background-image:
+            radial-gradient(ellipse 80% 50% at 8% -8%, hsl(150 30% 88% / 0.5), transparent 60%),
+            radial-gradient(ellipse 60% 40% at 102% 0%, hsl(40 55% 88% / 0.45), transparent 55%);
+        background-attachment: fixed;
+    }
+
+    .dark body {
+        background-image:
+            radial-gradient(ellipse 80% 50% at 8% -8%, hsl(158 28% 18% / 0.55), transparent 62%),
+            radial-gradient(ellipse 52% 38% at 102% 0%, hsl(38 30% 18% / 0.4), transparent 58%);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background: hsl(151 45% 78% / 0.65);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@utility tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+}
+
+@layer components {
+    .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+    }
+
+    .surface {
+        @apply bg-card text-card-foreground rounded-2xl border;
+        box-shadow:
+            0 1px 0 0 hsl(42 30% 100% / 0.75) inset,
+            0 14px 34px -28px hsl(162 40% 12% / 0.55);
+    }
+
+    .dark .surface {
+        box-shadow:
+            0 1px 0 0 hsl(160 20% 40% / 0.12) inset,
+            0 18px 40px -30px hsl(0 0% 0% / 0.8);
+    }
+
+    .surface-flat {
+        @apply bg-card rounded-xl border;
+    }
+
+    .hairline {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--border) 12%, var(--border) 88%, transparent);
+    }
+
+    .punch-dial {
+        background:
+            radial-gradient(circle at center, var(--card) 0 44%, transparent 45%),
+            conic-gradient(from -90deg, var(--success) 0deg var(--dial-value, 210deg), var(--muted) var(--dial-value, 210deg) 360deg);
+    }
+
+    .schedule-grid {
+        background-image:
+            linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+        background-size: 100% 48px;
+        background-position: 0 -1px;
+    }
+
+    .realis-grid {
+        background-image: radial-gradient(circle, hsl(160 10% 50% / 0.18) 1px, transparent 1px);
+        background-size: 18px 18px;
+    }
+
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .shimmer {
+        background: linear-gradient(90deg, transparent, hsl(150 30% 70% / 0.18), transparent);
+        background-size: 220% 100%;
+        animation: shimmer 2.4s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: 200% 0;
+        }
+        100% {
+            background-position: -40% 0;
+        }
+    }
+
+    .rise-in {
+        animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes riseIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .pulse-ring::after {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border-radius: 9999px;
+        border: 1px solid var(--success);
+        opacity: 0;
+        animation: pulseRing 2.4s ease-out infinite;
+    }
+
+    @keyframes pulseRing {
+        0% {
+            opacity: 0.55;
+            transform: scale(0.96);
+        }
+        70% {
+            opacity: 0;
+            transform: scale(1.14);
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+}
+
+/* Native date/time inputs keep a calm, consistent look */
+input[type='date'],
+input[type='month'],
+input[type='time'] {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+}
+
+/* Thin, unobtrusive scrollbars for boards and tables */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(160 8% 70% / 0.45) transparent;
+}
+
+/* SweetAlert2 follows the active light/dark theme instead of always staying white. */
+.hadir-swal {
+    background: var(--card) !important;
+    color: var(--card-foreground) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 28px 70px -20px hsl(0 0% 0% / 0.55) !important;
+}
+
+.hadir-swal .swal2-title {
+    color: var(--card-foreground) !important;
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+}
+
+.hadir-swal .swal2-html-container {
+    color: var(--muted-foreground) !important;
+    font-size: 0.875rem !important;
+}
+
+.hadir-swal .swal2-icon.swal2-warning {
+    border-color: var(--warning) !important;
+    color: var(--warning) !important;
+}
+
+.hadir-swal .swal2-icon.swal2-success {
+    border-color: var(--success) !important;
+    color: var(--success) !important;
+}
+
+.hadir-swal .swal2-icon.swal2-error {
+    border-color: var(--danger) !important;
+    color: var(--danger) !important;
+}
+
+.hadir-swal .swal2-icon.swal2-info,
+.hadir-swal .swal2-icon.swal2-question {
+    border-color: var(--info) !important;
+    color: var(--info) !important;
+}
+
+.hadir-swal .swal2-success-ring {
+    border-color: color-mix(in srgb, var(--success) 35%, transparent) !important;
+}
+
+.hadir-swal .swal2-actions {
+    gap: 0.5rem !important;
+}
+
+.hadir-swal .swal2-confirm,
+.hadir-swal .swal2-cancel,
+.hadir-swal .swal2-deny {
+    margin: 0 !important;
+}
+
+.hadir-swal-toast {
+    background: var(--card) !important;
+    color: var(--card-foreground) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 0.875rem !important;
+    box-shadow: 0 18px 40px -22px hsl(0 0% 0% / 0.55) !important;
+}
+
+.hadir-swal-toast .swal2-title {
+    color: var(--card-foreground) !important;
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+}
+
+.hadir-swal-toast .swal2-timer-progress-bar {
+    background: var(--primary) !important;
+}

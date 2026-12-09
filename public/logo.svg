@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="144" viewBox="0 0 240 144" role="img" aria-labelledby="title">
+  <title id="title">Casa Luma</title>
+  <g transform="translate(88 4)" fill="#173E35">
+    <path id="petal" d="M32 25C23 20 23 10 32 4C41 10 41 20 32 25Z"/>
+    <use href="#petal" transform="rotate(72 32 32)"/>
+    <use href="#petal" transform="rotate(144 32 32)"/>
+    <use href="#petal" transform="rotate(216 32 32)"/>
+    <use href="#petal" transform="rotate(288 32 32)"/>
+    <circle cx="32" cy="32" r="4" fill="#B39155"/>
+  </g>
+  <text x="120" y="116" fill="#173E35" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="0.8" text-anchor="middle">Casa Luma</text>
+</svg>
