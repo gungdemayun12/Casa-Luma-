@@ -11,8 +11,8 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import AppLayout from '@/layouts/app-layout';
 import { formatWorkDate, requestMeta } from '@/lib/hadir';
-import { confirmAction } from '@/utils/swal';
 import { Paginator } from '@/types';
+import { confirmAction } from '@/utils/swal';
 import { Head, router, useForm } from '@inertiajs/react';
 import { CalendarDays, CalendarRange, FileText, Plus, TreePalm } from 'lucide-react';
 import { FormEvent, useMemo, useState } from 'react';
@@ -225,7 +225,11 @@ export default function Leave({ requests, filters, summary, leaveTypes, canReque
                                                     size="sm"
                                                     variant="ghost"
                                                     onClick={async () => {
-                                                        const res = await confirmAction('Batalkan Pengajuan', 'Batalkan pengajuan cuti ini?', 'Ya, batalkan');
+                                                        const res = await confirmAction(
+                                                            'Batalkan Pengajuan',
+                                                            'Batalkan pengajuan cuti ini?',
+                                                            'Ya, batalkan',
+                                                        );
                                                         if (res.isConfirmed) {
                                                             router.post(`/leave/${request.id}/cancel`, {}, { preserveScroll: true });
                                                         }

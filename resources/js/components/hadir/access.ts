@@ -56,9 +56,7 @@ export function roleLabel(role: string | null | undefined): string {
 }
 
 export function filterNavigation(groups: NavGroup[], can: (permission?: string | string[]) => boolean): NavGroup[] {
-    return groups
-        .map((group) => ({ ...group, items: group.items.filter((item) => can(item.permission)) }))
-        .filter((group) => group.items.length > 0);
+    return groups.map((group) => ({ ...group, items: group.items.filter((item) => can(item.permission)) })).filter((group) => group.items.length > 0);
 }
 
 /** Mobile self-service needs both the permission and a linked employee profile. */
@@ -79,11 +77,7 @@ const EMPLOYEE_PROFILE_ROUTES = ['/attendance/mine'];
  * Combines the permission check with the extra data requirements that the
  * server enforces, so the sidebar never offers a dead link.
  */
-export function canOpenNavItem(
-    item: NavItem,
-    can: (permission?: string | string[]) => boolean,
-    hasEmployeeProfile: boolean,
-): boolean {
+export function canOpenNavItem(item: NavItem, can: (permission?: string | string[]) => boolean, hasEmployeeProfile: boolean): boolean {
     if (!can(item.permission)) return false;
     if (EMPLOYEE_PROFILE_ROUTES.includes(item.url) && !hasEmployeeProfile) return false;
     return true;

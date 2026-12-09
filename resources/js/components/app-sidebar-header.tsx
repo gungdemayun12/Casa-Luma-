@@ -24,7 +24,11 @@ export function AppSidebarHeader({ breadcrumbs = [] }: { breadcrumbs?: Breadcrum
         <header className="border-border/60 bg-background/85 sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b px-4 backdrop-blur-md transition-[width,height] ease-linear sm:px-6">
             <div className="flex min-w-0 flex-1 items-center gap-2">
                 <SidebarTrigger className="-ml-1 shrink-0" />
-                <Link href="/dashboard" aria-label="Casa Luma" className="flex size-11 shrink-0 items-center justify-center rounded-sm text-[#173E35] focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden dark:text-[#FAF7F0]">
+                <Link
+                    href="/dashboard"
+                    aria-label="Casa Luma"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-sm text-[#173E35] focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden dark:text-[#FAF7F0]"
+                >
                     <AppLogoIcon className="size-7" />
                 </Link>
                 <span className="bg-border hidden h-4 w-px sm:block" aria-hidden />

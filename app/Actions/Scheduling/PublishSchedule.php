@@ -3,6 +3,7 @@
 namespace App\Actions\Scheduling;
 
 use App\Models\AuditLog;
+use App\Models\PeriodLock;
 use App\Models\Schedule;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -10,13 +11,11 @@ use Illuminate\Validation\ValidationException;
 
 class PublishSchedule
 {
-    public function __construct(private readonly DetectScheduleConflicts $conflicts)
-    {
-    }
+    public function __construct(private readonly DetectScheduleConflicts $conflicts) {}
 
     public function execute(string $fromDate, string $toDate, User $actor, ?int $departmentId = null): int
     {
-        if (\App\Models\PeriodLock::lockedMonthInRange($fromDate, $toDate) !== null) {
+        if (PeriodLock::lockedMonthInRange($fromDate, $toDate) !== null) {
             throw ValidationException::withMessages(['period' => 'Periode jadwal ini sudah dikunci.']);
         }
 
@@ -64,7 +63,7 @@ class PublishSchedule
 
     public function unpublish(Schedule $schedule, User $actor): void
     {
-        if (\App\Models\PeriodLock::isDateLocked($schedule->work_date->toDateString())) {
+        if (PeriodLock::isDateLocked($schedule->work_date->toDateString())) {
             throw ValidationException::withMessages(['period' => 'Periode jadwal ini sudah dikunci.']);
         }
 

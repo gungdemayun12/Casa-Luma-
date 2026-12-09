@@ -348,7 +348,11 @@ export default function Locations({ locations, canManage }: { locations: Locatio
                                                     variant="ghost"
                                                     className="text-danger"
                                                     onClick={async () => {
-                                                        const res = await confirmAction('Konfirmasi Nonaktifkan', `Nonaktifkan ${location.name}?`, 'Ya, nonaktifkan');
+                                                        const res = await confirmAction(
+                                                            'Konfirmasi Nonaktifkan',
+                                                            `Nonaktifkan ${location.name}?`,
+                                                            'Ya, nonaktifkan',
+                                                        );
                                                         if (res.isConfirmed) {
                                                             form.delete(`/locations/${location.id}`, { preserveScroll: true });
                                                         }

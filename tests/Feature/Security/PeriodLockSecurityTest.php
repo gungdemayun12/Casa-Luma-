@@ -13,6 +13,7 @@ use App\Models\LeaveRequest;
 use App\Models\LeaveType;
 use App\Models\OvertimeRequest;
 use App\Models\PeriodLock;
+use App\Models\ShiftSwap;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -111,7 +112,7 @@ class PeriodLockSecurityTest extends TestCase
     {
         $mine = $this->makeSchedule($this->employee, '2026-04-01');
         $theirs = $this->makeSchedule($this->teammate, '2026-03-31');
-        $swap = \App\Models\ShiftSwap::query()->create([
+        $swap = ShiftSwap::query()->create([
             'requester_id' => $this->employee->id, 'partner_id' => $this->teammate->id,
             'requester_schedule_id' => $mine->id, 'partner_schedule_id' => $theirs->id,
             'reason' => 'Tukar jadwal kerja', 'status' => 'pending_partner',

@@ -27,33 +27,31 @@ export function NavMain({ groups = [] }: { groups?: NavGroup[] }) {
                             {group.title}
                         </SidebarGroupLabel>
                         <SidebarMenu className="gap-0.5">
-                            {group.items
-                                .filter(canOpen)
-                                .map((item) => {
-                                    const active = isNavItemActive(item.url, page.url, item.exact);
-                                    const Icon = item.icon;
-                                    const label = navItemTitle(item, isCompanyWide);
-                                    return (
-                                        <SidebarMenuItem key={item.title}>
-                                            <SidebarMenuButton
-                                                asChild
-                                                isActive={active}
-                                                tooltip={label}
-                                                className="data-[active=true]:bg-accent data-[active=true]:text-primary h-9 rounded-lg text-[13px] font-medium transition-colors data-[active=true]:font-semibold data-[active=true]:shadow-[inset_2px_0_0_var(--primary)]"
-                                            >
-                                                <Link href={item.url} prefetch={false}>
-                                                    {Icon && <Icon className="size-4" aria-hidden />}
-                                                    <span>{label}</span>
-                                                    {item.badge ? (
-                                                        <span className="mono bg-primary text-primary-foreground ml-auto rounded-full px-1.5 py-0.5 text-[9px]">
-                                                            {item.badge}
-                                                        </span>
-                                                    ) : null}
-                                                </Link>
-                                            </SidebarMenuButton>
-                                        </SidebarMenuItem>
-                                    );
-                                })}
+                            {group.items.filter(canOpen).map((item) => {
+                                const active = isNavItemActive(item.url, page.url, item.exact);
+                                const Icon = item.icon;
+                                const label = navItemTitle(item, isCompanyWide);
+                                return (
+                                    <SidebarMenuItem key={item.title}>
+                                        <SidebarMenuButton
+                                            asChild
+                                            isActive={active}
+                                            tooltip={label}
+                                            className="data-[active=true]:bg-accent data-[active=true]:text-primary h-9 rounded-lg text-[13px] font-medium transition-colors data-[active=true]:font-semibold data-[active=true]:shadow-[inset_2px_0_0_var(--primary)]"
+                                        >
+                                            <Link href={item.url} prefetch={false}>
+                                                {Icon && <Icon className="size-4" aria-hidden />}
+                                                <span>{label}</span>
+                                                {item.badge ? (
+                                                    <span className="mono bg-primary text-primary-foreground ml-auto rounded-full px-1.5 py-0.5 text-[9px]">
+                                                        {item.badge}
+                                                    </span>
+                                                ) : null}
+                                            </Link>
+                                        </SidebarMenuButton>
+                                    </SidebarMenuItem>
+                                );
+                            })}
                         </SidebarMenu>
                     </SidebarGroup>
                 ))}

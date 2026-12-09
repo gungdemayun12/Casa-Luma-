@@ -3,10 +3,10 @@ import { FlashToasts } from '@/components/hadir/flash-toasts';
 import { useClock } from '@/hooks/use-clock';
 import { companyTimezone } from '@/lib/hadir';
 import { cn } from '@/lib/utils';
+import { SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import { Bell, CalendarClock, ClipboardList, Home, Moon, Sun, UserRound } from 'lucide-react';
 import { ReactNode, useEffect, useState } from 'react';
-import { SharedData } from '@/types';
 
 const TABS = [
     { title: 'Beranda', url: '/m', icon: Home, exact: true },
@@ -57,7 +57,10 @@ export default function MobileLayout({ children, title }: { children: ReactNode;
             <header className="bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
                 <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
                     <div className="min-w-0">
-                        <Link href="/m" className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
+                        <Link
+                            href="/m"
+                            className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                        >
                             <AppLogo compact />
                         </Link>
                         <p className="mono text-muted-foreground tabular text-[10px]">

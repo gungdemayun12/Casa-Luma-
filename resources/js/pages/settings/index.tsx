@@ -4,10 +4,10 @@ import { SectionCard } from '@/components/hadir/section-card';
 import { StatCard } from '@/components/hadir/stat-card';
 import { StatusBadge } from '@/components/hadir/status-badge';
 import { Button } from '@/components/ui/button';
+import { useLocationAddress } from '@/hooks/use-location-address';
 import AppLayout from '@/layouts/app-layout';
 import { Head, router, useForm } from '@inertiajs/react';
 import { Cpu, Globe2, LockKeyhole, MapPin, Save, ShieldCheck, Wallet } from 'lucide-react';
-import { useLocationAddress } from '@/hooks/use-location-address';
 import { FormEvent, useState } from 'react';
 
 interface Role {
@@ -273,7 +273,8 @@ export default function SettingsIndex({ company, settings, payroll, roles, permi
                                         </Button>
                                     </div>
                                     <p className="text-muted-foreground text-[11px]">
-                                        Alamat diisi dari GPS perangkat via OpenStreetMap / Nominatim. Periksa kembali sebelum menyimpan. Peramban akan meminta izin akses lokasi.
+                                        Alamat diisi dari GPS perangkat via OpenStreetMap / Nominatim. Periksa kembali sebelum menyimpan. Peramban
+                                        akan meminta izin akses lokasi.
                                     </p>
                                     {message && (
                                         <InlineAlert tone={/gagal|ditolak|tidak|memerlukan|sibuk/i.test(message) ? 'danger' : 'info'}>

@@ -8,12 +8,14 @@ use App\Models\AttendancePunch;
 use App\Models\DataConsent;
 use App\Models\Device;
 use App\Models\LocationProofToken;
+use App\Models\Schedule;
 use App\Models\WorkLocation;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\CreatesHadirWorld;
 use Tests\TestCase;
 
@@ -406,7 +408,7 @@ class PunchSecurityTest extends TestCase
         ];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('checkInBoundaries')]
+    #[DataProvider('checkInBoundaries')]
     public function test_check_in_closes_at_shift_end_including_overnight_and_unmapped_fallback(bool $overnight, string $time, bool $allowed): void
     {
         if ($overnight) {
@@ -437,7 +439,7 @@ class PunchSecurityTest extends TestCase
 
     public function test_unscheduled_employee_retains_existing_off_schedule_review_policy(): void
     {
-        \App\Models\Schedule::query()->where('employee_id', $this->employee->id)->delete();
+        Schedule::query()->where('employee_id', $this->employee->id)->delete();
         $this->postPunch()->assertCreated()->assertJsonPath('day.status', 'off_schedule');
     }
 
@@ -460,7 +462,7 @@ class PunchSecurityTest extends TestCase
 
     private function pointScheduleTo(WorkLocation $location): void
     {
-        \App\Models\Schedule::query()
+        Schedule::query()
             ->where('employee_id', $this->employee->id)
             ->whereDate('work_date', self::DATE)
             ->update(['work_location_id' => $location->id]);
@@ -481,7 +483,7 @@ class PunchSecurityTest extends TestCase
     }
 
     /**
-     * @param array<string, mixed> $overrides
+     * @param  array<string, mixed>  $overrides
      */
     private function punchPayload(array $overrides = []): array
     {
@@ -534,7 +536,7 @@ class PunchSecurityTest extends TestCase
     }
 
     /**
-     * @param array<string, mixed>|null $payload
+     * @param  array<string, mixed>|null  $payload
      */
     private function postPunch(?array $payload = null)
     {

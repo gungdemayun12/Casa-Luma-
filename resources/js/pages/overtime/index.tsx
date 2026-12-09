@@ -11,8 +11,8 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import AppLayout from '@/layouts/app-layout';
 import { dayTypeLabel, formatMinutes, formatWorkDate, requestMeta } from '@/lib/hadir';
-import { confirmAction } from '@/utils/swal';
 import { Paginator } from '@/types';
+import { confirmAction } from '@/utils/swal';
 import { Head, router, useForm } from '@inertiajs/react';
 import { Activity, Clock3, Hourglass, Plus } from 'lucide-react';
 import { FormEvent, useState } from 'react';
@@ -204,7 +204,11 @@ export default function Overtime({ requests, filters, dayTypes, canRequest, summ
                                                     size="sm"
                                                     variant="ghost"
                                                     onClick={async () => {
-                                                        const res = await confirmAction('Batalkan Pengajuan', 'Batalkan pengajuan lembur ini?', 'Ya, batalkan');
+                                                        const res = await confirmAction(
+                                                            'Batalkan Pengajuan',
+                                                            'Batalkan pengajuan lembur ini?',
+                                                            'Ya, batalkan',
+                                                        );
                                                         if (res.isConfirmed) {
                                                             router.post(`/overtime/${request.id}/cancel`, {}, { preserveScroll: true });
                                                         }

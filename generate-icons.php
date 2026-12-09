@@ -1,4 +1,5 @@
 <?php
+
 // Generate Hadir app icons from a simple dial motif. Supersampled for smooth edges.
 function icon(int $size, bool $maskable, string $path): void
 {
@@ -8,10 +9,10 @@ function icon(int $size, bool $maskable, string $path): void
     imagesavealpha($img, true);
     imageantialias($img, true);
 
-    $pine = imagecolorallocate($img, 0x23, 0x4d, 0x3e);
-    $cream = imagecolorallocate($img, 0xf3, 0xec, 0xdc);
-    $amber = imagecolorallocate($img, 0xd9, 0x9a, 0x2b);
-    $muted = imagecolorallocatealpha($img, 0xf3, 0xec, 0xdc, 70);
+    $pine = imagecolorallocate($img, 0x23, 0x4D, 0x3E);
+    $cream = imagecolorallocate($img, 0xF3, 0xEC, 0xDC);
+    $amber = imagecolorallocate($img, 0xD9, 0x9A, 0x2B);
+    $muted = imagecolorallocatealpha($img, 0xF3, 0xEC, 0xDC, 70);
 
     imagefilledrectangle($img, 0, 0, $s, $s, $pine);
 

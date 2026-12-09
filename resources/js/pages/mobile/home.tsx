@@ -8,8 +8,8 @@ import { StatusBadge } from '@/components/hadir/status-badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useClock } from '@/hooks/use-clock';
-import { type AttendanceLocation, isRecentLocation, trackAttendanceLocation } from '@/lib/attendance-location';
 import MobileLayout from '@/layouts/mobile-layout';
+import { type AttendanceLocation, isRecentLocation, trackAttendanceLocation } from '@/lib/attendance-location';
 import {
     attendanceMeta,
     companyTimezone,
@@ -346,19 +346,24 @@ export default function MobileHome({
         }
         setLocating(true);
         let latestFix: AttendanceLocation | null = null;
-        stopLocation.current = trackAttendanceLocation(navigator.geolocation, (fix) => {
-            latestFix = fix;
-            setCoords(fix);
-        }, (error) => {
-            setLocating(false);
-            if (error?.code === 1) {
-                setCoords(null);
-                setGeoError('Izin lokasi ditolak. Aktifkan izin lokasi, lalu ulangi.');
-            } else if (!isRecentLocation(latestFix)) {
-                setCoords(null);
-                setGeoError('Lokasi belum ditemukan. Pastikan GPS aktif, lalu ulangi di area terbuka.');
-            }
-        }, accuracyThreshold);
+        stopLocation.current = trackAttendanceLocation(
+            navigator.geolocation,
+            (fix) => {
+                latestFix = fix;
+                setCoords(fix);
+            },
+            (error) => {
+                setLocating(false);
+                if (error?.code === 1) {
+                    setCoords(null);
+                    setGeoError('Izin lokasi ditolak. Aktifkan izin lokasi, lalu ulangi.');
+                } else if (!isRecentLocation(latestFix)) {
+                    setCoords(null);
+                    setGeoError('Lokasi belum ditemukan. Pastikan GPS aktif, lalu ulangi di area terbuka.');
+                }
+            },
+            accuracyThreshold,
+        );
     }, [accuracyThreshold, clearLocationTracking, consentRequired, nextType]);
 
     useEffect(() => {
@@ -408,12 +413,29 @@ export default function MobileHome({
     const outsideRadius = distance !== null && location !== null && distance > location.radius_m;
     const requiresQr = Boolean(location?.requires_qr);
     const canSubmit =
-        Boolean(selfie) && isRecentLocation(coords) && nextType !== null && !consentRequired && !checkInClosed && !outsideRadius && (!requiresQr || qrToken.length > 0) && !sending;
+        Boolean(selfie) &&
+        isRecentLocation(coords) &&
+        nextType !== null &&
+        !consentRequired &&
+        !checkInClosed &&
+        !outsideRadius &&
+        (!requiresQr || qrToken.length > 0) &&
+        !sending;
 
     const submit = useCallback(
         async (capturedSelfie: Blob | null = selfie) => {
             const type = nextType;
-            if (!type || !capturedSelfie || !isRecentLocation(coords) || sending || consentRequired || outsideRadius || checkInClosed || (requiresQr && !qrToken)) return;
+            if (
+                !type ||
+                !capturedSelfie ||
+                !isRecentLocation(coords) ||
+                sending ||
+                consentRequired ||
+                outsideRadius ||
+                checkInClosed ||
+                (requiresQr && !qrToken)
+            )
+                return;
             setSending(true);
             setPunchError(null);
             setQueueNotice(null);
@@ -579,7 +601,22 @@ export default function MobileHome({
                 setSending(false);
             }
         },
-        [coords, maxQueue, nextType, qrToken, refreshQueue, requiresQr, sending, selfie, ttlHours, consentRequired, outsideRadius, checkInClosed, locate, clearLocationTracking],
+        [
+            coords,
+            maxQueue,
+            nextType,
+            qrToken,
+            refreshQueue,
+            requiresQr,
+            sending,
+            selfie,
+            ttlHours,
+            consentRequired,
+            outsideRadius,
+            checkInClosed,
+            locate,
+            clearLocationTracking,
+        ],
     );
 
     const handleSelfieCapture = (capturedSelfie: Blob | null) => {
@@ -940,7 +977,11 @@ export default function MobileHome({
                                 </Button>
                             </div>
 
-                            {locating && coords && <p role="status" className="text-muted-foreground mt-2 text-[11px]">GPS sedang diperbarui. Tidak perlu menunggu jika tombol kirim sudah aktif.</p>}
+                            {locating && coords && (
+                                <p role="status" className="text-muted-foreground mt-2 text-[11px]">
+                                    GPS sedang diperbarui. Tidak perlu menunggu jika tombol kirim sudah aktif.
+                                </p>
+                            )}
                             {accuracyBad && (
                                 <div className="text-warning mt-2 text-[11px] leading-relaxed">
                                     GPS kurang akurat. Titik ini hanya perkiraan; absen akan ditandai untuk tinjauan HR.
@@ -1008,9 +1049,7 @@ export default function MobileHome({
                         )}
                         {sending && selfie && (
                             <p role="status" className="text-info text-[12px]">
-                                {recoveringDevice
-                                    ? 'Perangkat diperbarui, absensi akan dikirim ulang.'
-                                    : 'Selfie siap, absensi sedang dikirim.'}
+                                {recoveringDevice ? 'Perangkat diperbarui, absensi akan dikirim ulang.' : 'Selfie siap, absensi sedang dikirim.'}
                             </p>
                         )}
 
@@ -1032,7 +1071,11 @@ export default function MobileHome({
                         )}
                     </div>
 
-                    {checkInClosed && <p role="status" className="px-4 pb-3 text-sm text-danger">Waktu absen masuk sudah berakhir. Hubungi HR untuk koreksi kehadiran.</p>}
+                    {checkInClosed && (
+                        <p role="status" className="text-danger px-4 pb-3 text-sm">
+                            Waktu absen masuk sudah berakhir. Hubungi HR untuk koreksi kehadiran.
+                        </p>
+                    )}
                     <DialogFooter className="shrink-0 flex-row items-center gap-2 border-t p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
                         <Button type="button" variant="outline" className="min-h-11" onClick={() => closePunch(false)} disabled={sending}>
                             Batal

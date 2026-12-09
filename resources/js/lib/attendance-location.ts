@@ -14,8 +14,16 @@ export function isRecentLocation(fix: AttendanceLocation | null, now = Date.now(
 export function readLocation(position: GeolocationPosition, now = Date.now()): AttendanceLocation | null {
     const { latitude, longitude, accuracy } = position.coords;
     const fix = { latitude, longitude, accuracy, timestamp: position.timestamp };
-    if (!Number.isFinite(latitude) || Math.abs(latitude) > 90 || !Number.isFinite(longitude) || Math.abs(longitude) > 180 ||
-        !Number.isFinite(accuracy) || accuracy < 0 || !isRecentLocation(fix, now)) return null;
+    if (
+        !Number.isFinite(latitude) ||
+        Math.abs(latitude) > 90 ||
+        !Number.isFinite(longitude) ||
+        Math.abs(longitude) > 180 ||
+        !Number.isFinite(accuracy) ||
+        accuracy < 0 ||
+        !isRecentLocation(fix, now)
+    )
+        return null;
     return fix;
 }
 
@@ -26,13 +34,12 @@ export function trackAttendanceLocation(
     accuracyThreshold: number,
 ): () => void {
     let active = true;
-    let watchId: number | undefined;
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
     let lastError: GeolocationPositionError | undefined;
     let latestTimestamp = 0;
     const stop = () => {
         active = false;
-        if (watchId !== undefined) geolocation.clearWatch(watchId);
+        geolocation.clearWatch(watchId);
         if (timeoutId !== undefined) clearTimeout(timeoutId);
     };
     const finish = (error?: GeolocationPositionError) => {
@@ -40,7 +47,7 @@ export function trackAttendanceLocation(
         stop();
         onEnd(error);
     };
-    watchId = geolocation.watchPosition(
+    const watchId = geolocation.watchPosition(
         (position) => {
             if (!active) return;
             const fix = readLocation(position);

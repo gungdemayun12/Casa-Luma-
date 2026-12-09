@@ -9,8 +9,8 @@ import { StatusBadge } from '@/components/hadir/status-badge';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import { formatDateTime } from '@/lib/hadir';
-import { confirmAction } from '@/utils/swal';
 import { Paginator } from '@/types';
+import { confirmAction } from '@/utils/swal';
 import { Head, router } from '@inertiajs/react';
 import { Laptop, MonitorSmartphone, ShieldOff, Smartphone, Tablet } from 'lucide-react';
 
@@ -56,7 +56,11 @@ export default function Devices({
     const own = devices.data.filter((device) => device.employee?.id === ownEmployeeId).length;
 
     const revoke = async (device: Device) => {
-        const res = await confirmAction('Cabut Perangkat', `Cabut perangkat ${device.name}? Perangkat harus mendaftar ulang untuk dapat absen.`, 'Ya, cabut');
+        const res = await confirmAction(
+            'Cabut Perangkat',
+            `Cabut perangkat ${device.name}? Perangkat harus mendaftar ulang untuk dapat absen.`,
+            'Ya, cabut',
+        );
         if (res.isConfirmed) {
             router.post(`/devices/${device.id}/revoke`, {}, { preserveScroll: true });
         }

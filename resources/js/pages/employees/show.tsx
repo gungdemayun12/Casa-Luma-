@@ -76,7 +76,11 @@ export default function Show({
     };
 
     const revokeDevice = async (device: DeviceItem) => {
-        const res = await confirmAction('Cabut Perangkat', `Cabut perangkat "${device.name}"? Perangkat harus mendaftar ulang untuk absen.`, 'Ya, cabut');
+        const res = await confirmAction(
+            'Cabut Perangkat',
+            `Cabut perangkat "${device.name}"? Perangkat harus mendaftar ulang untuk absen.`,
+            'Ya, cabut',
+        );
         if (res.isConfirmed) {
             router.post(`/devices/${device.id}/revoke`, {}, { preserveScroll: true });
         }
@@ -150,7 +154,11 @@ export default function Show({
                     <SectionCard title="Perangkat terdaftar" description="Maksimal dua perangkat aktif per karyawan." bleed>
                         {devices.length === 0 ? (
                             <div className="p-5">
-                                <EmptyState compact title="Belum ada perangkat" description="Perangkat akan tercatat saat karyawan membuka mode absen ponsel." />
+                                <EmptyState
+                                    compact
+                                    title="Belum ada perangkat"
+                                    description="Perangkat akan tercatat saat karyawan membuka mode absen ponsel."
+                                />
                             </div>
                         ) : (
                             <ul className="divide-y">
@@ -159,7 +167,8 @@ export default function Show({
                                         <div>
                                             <p className="font-medium">{device.name}</p>
                                             <p className="text-muted-foreground text-xs">
-                                                {device.platform ?? 'web'} · {device.last_seen_at ? `Aktif ${formatDateTime(device.last_seen_at)}` : 'Baru terdaftar'}
+                                                {device.platform ?? 'web'} ·{' '}
+                                                {device.last_seen_at ? `Aktif ${formatDateTime(device.last_seen_at)}` : 'Baru terdaftar'}
                                             </p>
                                         </div>
                                         <div className="flex items-center gap-2">

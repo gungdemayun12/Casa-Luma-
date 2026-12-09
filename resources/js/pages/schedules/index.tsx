@@ -83,7 +83,19 @@ const WEEKDAYS = [
     { value: 7, label: 'Min' },
 ];
 
-export default function Schedules({ month, days, schedules, employeeRows, pagination, filters, stats, options, canManage, canPublish, currentLock }: Props) {
+export default function Schedules({
+    month,
+    days,
+    schedules,
+    employeeRows,
+    pagination,
+    filters,
+    stats,
+    options,
+    canManage,
+    canPublish,
+    currentLock,
+}: Props) {
     const [assignOpen, setAssignOpen] = useState(false);
     const [publishOpen, setPublishOpen] = useState(false);
     const [editOpen, setEditOpen] = useState(false);
@@ -360,7 +372,10 @@ export default function Schedules({ month, days, schedules, employeeRows, pagina
                                                     <span className="bg-danger mx-auto mt-0.5 block size-1 rounded-full" aria-label="Hari libur" />
                                                 )}
                                                 {!day.holiday && day.is_weekly_off && (
-                                                    <span className="bg-danger mx-auto mt-0.5 block size-1 rounded-full" aria-label="Libur mingguan" />
+                                                    <span
+                                                        className="bg-danger mx-auto mt-0.5 block size-1 rounded-full"
+                                                        aria-label="Libur mingguan"
+                                                    />
                                                 )}
                                             </th>
                                         ))}

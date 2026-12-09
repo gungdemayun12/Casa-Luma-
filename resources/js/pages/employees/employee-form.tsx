@@ -111,11 +111,7 @@ export default function EmployeeForm({
                             )}
                         </select>
                         <InputError message={form.errors.role} />
-                        {!can.assignRole && (
-                            <p className="text-muted-foreground text-xs">
-                                Peran akun hanya dapat diubah oleh pengelola peran.
-                            </p>
-                        )}
+                        {!can.assignRole && <p className="text-muted-foreground text-xs">Peran akun hanya dapat diubah oleh pengelola peran.</p>}
                     </div>
                     {employee && (
                         <>

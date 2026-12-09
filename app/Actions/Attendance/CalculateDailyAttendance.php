@@ -15,7 +15,7 @@ class CalculateDailyAttendance
     /**
      * Calculate one work day using PRD 7.3 and 7.4.
      *
-     * @param array<int, array{type: string, time: CarbonImmutable|string}> $punches
+     * @param  array<int, array{type: string, time: CarbonImmutable|string}>  $punches
      */
     public function execute(
         ?Schedule $schedule,
@@ -195,7 +195,7 @@ class CalculateDailyAttendance
     }
 
     /**
-     * @param array<int, array{type: string, time: CarbonImmutable}> $punches
+     * @param  array<int, array{type: string, time: CarbonImmutable}>  $punches
      * @return array<int, array{in: CarbonImmutable, out: ?CarbonImmutable}>
      */
     private function pairPunches(array $punches): array
@@ -222,7 +222,7 @@ class CalculateDailyAttendance
     }
 
     /**
-     * @param array<int, array{type: string, time: CarbonImmutable|string}> $punches
+     * @param  array<int, array{type: string, time: CarbonImmutable|string}>  $punches
      * @return array<int, array{type: string, time: CarbonImmutable}>
      */
     private function normalizePunches(array $punches): array

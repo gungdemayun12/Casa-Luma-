@@ -105,7 +105,11 @@ export default function MobileProfile({
     };
 
     const revoke = async (device: DeviceItem) => {
-        const res = await confirmAction('Cabut Perangkat', `Cabut perangkat "${device.name}"? Perangkat harus didaftarkan ulang untuk dapat absen.`, 'Ya, cabut');
+        const res = await confirmAction(
+            'Cabut Perangkat',
+            `Cabut perangkat "${device.name}"? Perangkat harus didaftarkan ulang untuk dapat absen.`,
+            'Ya, cabut',
+        );
         if (!res.isConfirmed) return;
         setBusy(true);
         setError(null);

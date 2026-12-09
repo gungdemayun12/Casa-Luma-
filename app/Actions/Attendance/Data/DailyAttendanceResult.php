@@ -8,8 +8,8 @@ use Carbon\CarbonImmutable;
 final readonly class DailyAttendanceResult
 {
     /**
-     * @param array<int, array{in: string, out: ?string, minutes: int}> $pairs
-     * @param array<int, string> $flags
+     * @param  array<int, array{in: string, out: ?string, minutes: int}>  $pairs
+     * @param  array<int, string>  $flags
      */
     public function __construct(
         public AttendanceStatus $status,

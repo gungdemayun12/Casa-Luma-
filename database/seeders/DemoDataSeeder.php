@@ -2,8 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Actions\Attendance\CalculateDailyAttendance;
-use App\Actions\Attendance\EvaluateGeofence;
 use App\Actions\Payroll\GeneratePayrollRun;
 use App\Enums\AttendanceStatus;
 use App\Enums\CorrectionStatus;
@@ -26,12 +24,10 @@ use App\Models\LeaveType;
 use App\Models\LocationProofToken;
 use App\Models\NotificationPreference;
 use App\Models\OvertimeRequest;
-use App\Models\PayrollRun;
 use App\Models\PayrollSetting;
 use App\Models\PeriodLock;
 use App\Models\Position;
 use App\Models\Schedule;
-use App\Models\Setting;
 use App\Models\Shift;
 use App\Models\ShiftSwap;
 use App\Models\User;
@@ -48,7 +44,7 @@ class DemoDataSeeder extends Seeder
 
     public function run(): void
     {
-        $this->names = new FakeName();
+        $this->names = new FakeName;
 
         DB::transaction(function () {
             $company = $this->company();
@@ -324,10 +320,12 @@ class DemoDataSeeder extends Seeder
             $existingManager = collect($employees)->first(fn (Employee $employee) => $employee->department_id === $department->id && $employee->position_id === $managerPosition->id);
             if ($existingManager && $code === 'TEC') {
                 $deptManagers[$code] = $existingManager;
+
                 continue;
             }
             if ($existingManager) {
                 $deptManagers[$code] = $existingManager;
+
                 continue;
             }
 
@@ -511,6 +509,7 @@ class DemoDataSeeder extends Seeder
             while ($cursor->lessThanOrEqualTo($end)) {
                 if ($cursor->isWeekend() || in_array($cursor->toDateString(), $holidays, true)) {
                     $cursor = $cursor->addDay();
+
                     continue;
                 }
 
@@ -519,6 +518,7 @@ class DemoDataSeeder extends Seeder
 
                 if (($employee->id + $cursor->dayOfYear) % 13 === 0) {
                     $cursor = $cursor->addDay();
+
                     continue;
                 }
 
@@ -575,6 +575,7 @@ class DemoDataSeeder extends Seeder
                     'flags' => [],
                     'calculated_at' => now('UTC'),
                 ]);
+
                 continue;
             }
 
@@ -594,6 +595,7 @@ class DemoDataSeeder extends Seeder
                     'flags' => [],
                     'calculated_at' => now('UTC'),
                 ]);
+
                 continue;
             }
 

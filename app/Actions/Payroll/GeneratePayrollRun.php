@@ -16,9 +16,7 @@ use Illuminate\Validation\ValidationException;
 
 class GeneratePayrollRun
 {
-    public function __construct(private readonly CalculatePayroll $calculator)
-    {
-    }
+    public function __construct(private readonly CalculatePayroll $calculator) {}
 
     public function execute(string $period, User $actor, ?int $companyId = null): PayrollRun
     {

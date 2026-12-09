@@ -313,12 +313,7 @@ export default function PayrollShow({
                                                 {Object.entries(item.snapshot)
                                                     .filter(([key]) => key !== 'raw')
                                                     .map(([key, value]) => (
-                                                        <KeyValue
-                                                            key={key}
-                                                            label={snapshotLabel(key)}
-                                                            value={formatSnapshotValue(key, value)}
-                                                            mono
-                                                        />
+                                                        <KeyValue key={key} label={snapshotLabel(key)} value={formatSnapshotValue(key, value)} mono />
                                                     ))}
                                             </KeyValueList>
                                         ) : (

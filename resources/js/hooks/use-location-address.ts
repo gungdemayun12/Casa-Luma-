@@ -59,9 +59,7 @@ export function useLocationAddress(options: UseLocationAddressOptions = {}) {
             if (version !== requestVersion.current) return;
             if (error instanceof Error && error.name === 'AbortError') return;
 
-            setMessage(
-                `${error instanceof Error ? error.message : 'Pencarian alamat gagal.'} Koordinat dan alamat sebelumnya tetap dipertahankan.`,
-            );
+            setMessage(`${error instanceof Error ? error.message : 'Pencarian alamat gagal.'} Koordinat dan alamat sebelumnya tetap dipertahankan.`);
         } finally {
             if (version === requestVersion.current) setAddressBusy(false);
         }

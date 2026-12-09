@@ -143,12 +143,7 @@ export default function Notifications({ notificationHistory, unread = 0 }: { not
                                             body
                                         )}
                                         {isUnread && (
-                                            <Button
-                                                size="sm"
-                                                variant="ghost"
-                                                className="shrink-0"
-                                                onClick={() => markRead(item)}
-                                            >
+                                            <Button size="sm" variant="ghost" className="shrink-0" onClick={() => markRead(item)}>
                                                 <CheckCheck /> Tandai
                                             </Button>
                                         )}

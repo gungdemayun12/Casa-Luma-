@@ -14,8 +14,7 @@ class WorkflowNotification extends Notification
         public readonly string $message,
         public readonly ?string $url = null,
         public readonly string $kind = 'workflow',
-    ) {
-    }
+    ) {}
 
     public function via(object $notifiable): array
     {

@@ -10,7 +10,7 @@ class EvaluateRisk
     /**
      * Facts are booleans keyed by the risk flag names in PRD 7.7.
      *
-     * @param array<string, bool> $facts
+     * @param  array<string, bool>  $facts
      */
     public function execute(array $facts): RiskEvaluation
     {

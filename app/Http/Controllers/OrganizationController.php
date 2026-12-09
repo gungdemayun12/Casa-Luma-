@@ -8,6 +8,7 @@ use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Holiday;
 use App\Models\LeaveType;
+use App\Models\PeriodLock;
 use App\Models\Position;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -245,7 +246,7 @@ class OrganizationController extends Controller
             'is_national' => ['boolean'],
         ]);
 
-        if (\App\Models\PeriodLock::isDateLocked($data['date'])) {
+        if (PeriodLock::isDateLocked($data['date'])) {
             return back()->withErrors(['date' => 'Periode ini sudah dikunci. Hari libur tidak dapat diubah.']);
         }
 
@@ -264,7 +265,7 @@ class OrganizationController extends Controller
     {
         $this->authorizePermission($request, 'org.manage');
 
-        if (\App\Models\PeriodLock::isDateLocked($holiday->date->toDateString())) {
+        if (PeriodLock::isDateLocked($holiday->date->toDateString())) {
             return back()->with('error', 'Periode ini sudah dikunci. Hari libur tidak dapat dihapus.');
         }
 

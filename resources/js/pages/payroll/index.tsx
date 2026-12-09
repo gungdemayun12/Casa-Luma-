@@ -159,7 +159,12 @@ export default function PayrollIndex({ runs, locks, periods, settings, permissio
                     actions={<span className="text-muted-foreground text-[11px]">Filter diterapkan otomatis</span>}
                 >
                     <FilterField label="Cari periode / pembuat" htmlFor="payroll-search" className="sm:max-w-[260px]">
-                        <TextInput id="payroll-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Mis. Desember 2026 atau nama" />
+                        <TextInput
+                            id="payroll-search"
+                            value={query}
+                            onChange={(event) => setQuery(event.target.value)}
+                            placeholder="Mis. Desember 2026 atau nama"
+                        />
                     </FilterField>
                     <FilterField label="Status" htmlFor="payroll-status">
                         <NativeSelect id="payroll-status" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}>

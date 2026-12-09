@@ -11,8 +11,8 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import AppLayout from '@/layouts/app-layout';
 import { formatWorkDate, swapMeta } from '@/lib/hadir';
-import { confirmAction } from '@/utils/swal';
 import { Paginator } from '@/types';
+import { confirmAction } from '@/utils/swal';
 import { Head, router, useForm } from '@inertiajs/react';
 import { ArrowLeftRight, Check, Plus, Repeat2, X } from 'lucide-react';
 import { FormEvent, useMemo, useState } from 'react';
@@ -158,12 +158,7 @@ export default function ShiftSwaps({
                         hint="Pada halaman ini"
                     />
                     <StatCard label="Jadwal saya" value={mySchedules.length} icon={Repeat2} tone="info" hint="Terbit, 14 hari ke depan" />
-                    <StatCard
-                        label="Jadwal rekan tersedia"
-                        value={availableSchedules.length}
-                        icon={ArrowLeftRight}
-                        hint="Terbit dan dapat dipilih"
-                    />
+                    <StatCard label="Jadwal rekan tersedia" value={availableSchedules.length} icon={ArrowLeftRight} hint="Terbit dan dapat dipilih" />
                 </div>
 
                 <FilterBar onSubmit={applyFilter} onReset={() => router.get('/shift-swaps', {}, { preserveState: true })}>
@@ -278,8 +273,8 @@ export default function ShiftSwaps({
                     <DialogHeader>
                         <DialogTitle>Ajukan tukar shift</DialogTitle>
                         <DialogDescription>
-                            Menukar jadwal Anda dengan jadwal rekan pada tanggal yang sama. Jam kerja Anda tidak berubah permanen — hanya jadwal
-                            pada tanggal tersebut yang bertukar. Kedua jadwal harus sudah terbit.
+                            Menukar jadwal Anda dengan jadwal rekan pada tanggal yang sama. Jam kerja Anda tidak berubah permanen — hanya jadwal pada
+                            tanggal tersebut yang bertukar. Kedua jadwal harus sudah terbit.
                         </DialogDescription>
                     </DialogHeader>
                     {mySchedules.length === 0 ? (

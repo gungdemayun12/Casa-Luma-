@@ -4,15 +4,7 @@ import { Head } from '@inertiajs/react';
 import EmployeeForm from './employee-form';
 import { Employee, EmployeeFormAbilities, Options } from './types';
 
-export default function Edit({
-    employee,
-    options,
-    can,
-}: {
-    employee: Employee;
-    options: Options;
-    can?: EmployeeFormAbilities;
-}) {
+export default function Edit({ employee, options, can }: { employee: Employee; options: Options; can?: EmployeeFormAbilities }) {
     return (
         <AppLayout
             breadcrumbs={[

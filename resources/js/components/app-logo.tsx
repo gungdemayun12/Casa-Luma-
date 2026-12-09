@@ -16,7 +16,7 @@ export default function AppLogo({ stacked = false, compact = false, inverse = fa
             <span
                 aria-hidden="true"
                 className={cn(
-                    'whitespace-nowrap font-serif font-normal leading-none tracking-[0.02em]',
+                    'font-serif leading-none font-normal tracking-[0.02em] whitespace-nowrap',
                     stacked ? 'text-[34px]' : compact ? 'text-[18px]' : 'text-[24px] group-data-[collapsible=icon]:hidden',
                 )}
             >

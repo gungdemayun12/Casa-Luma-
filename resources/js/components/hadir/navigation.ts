@@ -122,10 +122,7 @@ export function isNavItemActive(url: string, current: string, exact?: boolean): 
  * perusahaan, manajer hanya bawahan langsung. Label disesuaikan agar tidak
  * menimbulkan kesan akses yang lebih luas daripada yang sebenarnya.
  */
-export function navItemTitle(
-    item: { url: string; title: string },
-    isCompanyWide: boolean,
-): string {
+export function navItemTitle(item: { url: string; title: string }, isCompanyWide: boolean): string {
     if (isCompanyWide) return item.title;
 
     const scoped: Record<string, string> = {
